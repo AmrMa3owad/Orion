@@ -75,17 +75,17 @@ Orion is a full-stack ASP.NET Core marketplace and community platform designed t
    dotnet run --project Orion
    ```
 
-## Portfolio notes
+## Architecture highlights
 
-This is a strong portfolio project because it combines technical depth with a meaningful real-world use case:
+- Layered solution: the domain model, application services, infrastructure and EF Core data access live in separate projects
+- Role-based access with ASP.NET Core Identity (admin, supervisor, artisan, donor)
+- EF Core migrations against PostgreSQL
+- DTO mapping with AutoMapper between the domain and the UI
+- Transactional email through SendGrid
 
-- layered architecture
-- business-domain modeling
-- database design and migrations
-- user authentication and authorization
-- frontend + backend integration
-- service-oriented design
-- social-impact product thinking
+## Team
+
+Built as a graduation project at Helwan University (Business Information Systems, 2024) by a five-member team working in Agile sprints. Graded Excellent.
 
 ## License
 
