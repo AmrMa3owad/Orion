@@ -34,7 +34,7 @@ namespace Orion.Pages.Admin
 
         public async Task<IActionResult> OnPostDeleteAsync(int id)
         {
-            var supervisor = await _supervisorService.Get(id, new CancellationToken());
+            var supervisor = await _supervisorService.Get(id, HttpContext.RequestAborted);
 
             await _supervisorService.Delete(supervisor);
 

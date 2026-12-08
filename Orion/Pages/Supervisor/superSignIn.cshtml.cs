@@ -27,10 +27,10 @@ namespace Orion.Pages.Supervisor
 
         public async Task<IActionResult> OnPostSignInAsync()
         {
-            var result = await _userService.SignIn(Email, Password, new CancellationToken());
+            var result = await _userService.SignIn(Email, Password, HttpContext.RequestAborted);
             if (result.Succeeded)
             {
-                var user = await _userService.GetByEmail(Email,new CancellationToken());
+                var user = await _userService.GetByEmail(Email,HttpContext.RequestAborted);
                 if (user != null)
                 {
                     HttpContext.Session.SetInt32("SupervisorID", user.Id);

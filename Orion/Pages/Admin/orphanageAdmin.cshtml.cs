@@ -29,7 +29,7 @@ namespace Orion.Pages.Admin
 
         public async Task<IActionResult> OnGetAsync(int orphanageId)
         {
-            Orphanage = await _orphanageService.GetIncludeAsync(orphanageId, new CancellationToken());
+            Orphanage = await _orphanageService.GetIncludeAsync(orphanageId, HttpContext.RequestAborted);
             
             ProductsNum = Orphanage.Freelancers.SelectMany(x => x.Products).Count();
             OrphanageFreelancer = Orphanage.Freelancers.Count;

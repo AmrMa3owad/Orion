@@ -35,7 +35,7 @@ namespace Orion.Pages.EndUser
         public async Task<IActionResult> OnGet()
         {
          
-            var allProducts = await _productService.GetAll(new CancellationToken()).ToListAsync();
+            var allProducts = await _productService.GetAll(HttpContext.RequestAborted).ToListAsync();
 
             if (!string.IsNullOrEmpty(SearchQuery))
             {
@@ -59,7 +59,7 @@ namespace Orion.Pages.EndUser
             int? CartId = HttpContext.Session.GetInt32("CartId");
             if (CartId != null  && CartId != 0)
             {
-                Cart = await _cartService.GetCartIncludeAsync(CartId.Value, new CancellationToken());
+                Cart = await _cartService.GetCartIncludeAsync(CartId.Value, HttpContext.RequestAborted);
                 return new JsonResult(new { CartId = Cart.Id, Products = Cart.Products.Select(p => new { ProductId = p.Id, ProductName = p.ProductName, ProductPrice = p.ProductPrice, ProductImage = p.ProductImage }).ToList() });
 
             }
@@ -69,7 +69,7 @@ namespace Orion.Pages.EndUser
 
         public async Task<JsonResult> OnPostAddToCartAsync([FromBody] CartProduct cartProduct)
         {
-            var product = await _productService.Get(cartProduct.ProductId, new CancellationToken());
+            var product = await _productService.Get(cartProduct.ProductId, HttpContext.RequestAborted);
 
             if (!cartProduct.CartId.HasValue || cartProduct.CartId == 0)
             {
@@ -80,7 +80,7 @@ namespace Orion.Pages.EndUser
             }
             else
             {
-                Cart = await _cartService.GetCartIncludeAsync(cartProduct.CartId.Value, new CancellationToken());
+                Cart = await _cartService.GetCartIncludeAsync(cartProduct.CartId.Value, HttpContext.RequestAborted);
             }
 
             Cart.Products.Add(product);

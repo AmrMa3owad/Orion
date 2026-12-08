@@ -24,7 +24,7 @@ namespace Orion.Pages.Admin
 
         public async Task<IActionResult> OnGetAsync(int orphanageId)
         {
-            Orphanage = await _orphanageService.Get(orphanageId, new CancellationToken());
+            Orphanage = await _orphanageService.Get(orphanageId, HttpContext.RequestAborted);
 
             return Page();
         }

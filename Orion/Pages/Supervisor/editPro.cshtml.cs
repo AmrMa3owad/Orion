@@ -24,7 +24,7 @@ namespace Orion.Pages.Supervisor
 
         public async Task<IActionResult> OnGetAsync(int supervisorId)
         {
-            Supervisor = await _supervisorService.Get(supervisorId,new CancellationToken());
+            Supervisor = await _supervisorService.Get(supervisorId,HttpContext.RequestAborted);
 
           
             return Page();
@@ -32,7 +32,7 @@ namespace Orion.Pages.Supervisor
 
         public async Task<IActionResult> OnPostAsync()
         {
-            Supervisor = await _supervisorService.Get(Supervisor.EmployeeId, new CancellationToken());
+            Supervisor = await _supervisorService.Get(Supervisor.EmployeeId, HttpContext.RequestAborted);
 
             if (ProfilePicture != null && ProfilePicture.Length > 0)
             {

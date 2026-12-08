@@ -19,13 +19,13 @@ namespace Orion.Pages.Admin
 
         public async Task<IActionResult> OnGetAsync()
         {
-            Orphanages = await _orphanageService.GetAll(new CancellationToken()).ToListAsync();
+            Orphanages = await _orphanageService.GetAll(HttpContext.RequestAborted).ToListAsync();
             return Page();
         }
 
         public async Task<IActionResult> OnPostDeleteAsync(int id)
         {
-            var orphanage = await _orphanageService.Get(id, new CancellationToken());
+            var orphanage = await _orphanageService.Get(id, HttpContext.RequestAborted);
 
             await _orphanageService.Delete(orphanage);
            

@@ -39,7 +39,7 @@ namespace Orion.Pages.Supervisor
 
         public async Task<IActionResult> OnGetAsync(int freelancerId)
         {
-            Freelancer = await _freelancerService.GetFreelancerWithOrphanageAsync(freelancerId, new CancellationToken());
+            Freelancer = await _freelancerService.GetFreelancerWithOrphanageAsync(freelancerId, HttpContext.RequestAborted);
 
             ProductsNum = Freelancer.Products.Count;
             FreelancerAge = Freelancer.User.BirthDate;

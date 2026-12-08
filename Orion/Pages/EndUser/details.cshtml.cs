@@ -24,8 +24,8 @@ public class detailsModel : PageModel
 
     public async Task<IActionResult> OnGetAsync()
     {
-        Product = await _productService.Get(ProductId, new CancellationToken());
-        Feedbacks = await _feedbackService.GetAll(new CancellationToken()).ToListAsync();
+        Product = await _productService.Get(ProductId, HttpContext.RequestAborted);
+        Feedbacks = await _feedbackService.GetAll(HttpContext.RequestAborted).ToListAsync();
         return Page();
     }
 
@@ -34,7 +34,7 @@ public class detailsModel : PageModel
         Feedback.ProductId = ProductId;
         await _feedbackService.Create(Feedback);
 
-        var product = await _productService.Get(ProductId, new CancellationToken());
+        var product = await _productService.Get(ProductId, HttpContext.RequestAborted);
         if (product != null)
         {
             product.Feedbacks.Add(Feedback);

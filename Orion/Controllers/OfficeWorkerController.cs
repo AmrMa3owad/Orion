@@ -1,4 +1,4 @@
-﻿using Asp.Versioning;
+using Asp.Versioning;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Orion.Common;
@@ -25,7 +25,7 @@ namespace Orion.Controllers
         public async Task<List<OfficeWorker>> Get()
         {
             List<OfficeWorker> bookings = await _officeWorkerService
-                .GetAll(new CancellationToken()).ToListAsync();
+                .GetAll(HttpContext.RequestAborted).ToListAsync();
 
             return bookings;
         }
@@ -35,7 +35,7 @@ namespace Orion.Controllers
         {
             ApiResponse<OfficeWorker> response = new ApiResponse<OfficeWorker>();
             OfficeWorker officeWorker = await _officeWorkerService
-                .Get(id, new CancellationToken());
+                .Get(id, HttpContext.RequestAborted);
 
             if (officeWorker != null)
             {
@@ -74,7 +74,7 @@ namespace Orion.Controllers
             try
             {
                 OfficeWorker entity = await _officeWorkerService
-                    .Get(id, new CancellationToken());
+                    .Get(id, HttpContext.RequestAborted);
 
                 bool deleted = await _officeWorkerService.Delete(entity);
 

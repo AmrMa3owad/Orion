@@ -1,5 +1,7 @@
 # Orion
 
+[![Build](https://github.com/AmrMa3owad/Orion/actions/workflows/build.yml/badge.svg)](https://github.com/AmrMa3owad/Orion/actions/workflows/build.yml)
+
 Orion is a full-stack ASP.NET Core marketplace and community platform designed to support orphaned youth by turning handmade creativity into sustainable income. The project combines e-commerce, social impact, and mentoring features into one platform that helps young artisans showcase skills, sell handcrafted products, and receive support from donors and customers.
 
 ## Why this project stands out
@@ -20,11 +22,13 @@ Orion is a full-stack ASP.NET Core marketplace and community platform designed t
 - Admin and supervisor management dashboards
 - Authentication and user roles with ASP.NET Identity
 - Email notifications using SendGrid
+- Versioned REST API (`/api/v1/...`) with 30+ controllers, documented with Swagger
 
 ## Tech stack
 
 - ASP.NET Core 8
 - Razor Pages
+- ASP.NET Core Web API (Asp.Versioning) and Swagger
 - C#
 - Entity Framework Core
 - PostgreSQL
@@ -63,7 +67,11 @@ Orion is a full-stack ASP.NET Core marketplace and community platform designed t
    dotnet restore
    ```
 
-3. Configure the database connection string in `Orion/appsettings.json` (or environment variables)
+3. Store your database connection string as a user secret (it never goes into git)
+   ```bash
+   dotnet user-secrets set "ConnectionStrings:OrionDB" "Host=localhost;Port=5432;Username=postgres;Database=Orion;Password=<your password>" --project Orion
+   ```
+   To send email, also set `Email:SendGridKey` the same way.
 
 4. Apply migrations
    ```bash
@@ -74,6 +82,7 @@ Orion is a full-stack ASP.NET Core marketplace and community platform designed t
    ```bash
    dotnet run --project Orion
    ```
+   In development, the API documentation is at `/swagger`.
 
 ## Architecture highlights
 

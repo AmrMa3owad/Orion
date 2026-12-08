@@ -24,7 +24,7 @@ namespace Orion.Pages.Admin
         }
         public async Task<IActionResult> OnPostSignInAsync()
         {
-            var result = await _userService.SignIn(Email, Password, new CancellationToken());
+            var result = await _userService.SignIn(Email, Password, HttpContext.RequestAborted);
             if (result.Succeeded)
             {
                 return RedirectToPage("/Admin/Dashboard");

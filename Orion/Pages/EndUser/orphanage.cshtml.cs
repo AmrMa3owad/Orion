@@ -27,7 +27,7 @@ namespace Orion.Pages.EndUser
 
         public async Task<IActionResult> OnGetAsync(int freelancerId)
         {
-            Freelancer = await _freelancerService.GetFreelancerWithOrphanageAsync(freelancerId, new CancellationToken());           
+            Freelancer = await _freelancerService.GetFreelancerWithOrphanageAsync(freelancerId, HttpContext.RequestAborted);           
 
             ProductsNum = Freelancer.Products.Count;
             OrphanageFreelancer = Freelancer.Orphanage.Freelancers.Count;

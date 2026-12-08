@@ -1,4 +1,4 @@
-﻿using Asp.Versioning;
+using Asp.Versioning;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Orion.Common;
@@ -25,7 +25,7 @@ namespace Orion.Controllers
         public async Task<List<SponsorAdvertisement>> Get()
         {
             List<SponsorAdvertisement> bookings = await _sponsorAdvertisementService
-                .GetAll(new CancellationToken()).ToListAsync();
+                .GetAll(HttpContext.RequestAborted).ToListAsync();
 
             return bookings;
         }
@@ -35,7 +35,7 @@ namespace Orion.Controllers
         {
             ApiResponse<SponsorAdvertisement> response = new ApiResponse<SponsorAdvertisement>();
             SponsorAdvertisement sponsorAdvertisement = await _sponsorAdvertisementService
-                .Get(id, new CancellationToken());
+                .Get(id, HttpContext.RequestAborted);
 
             if (sponsorAdvertisement != null)
             {
@@ -74,7 +74,7 @@ namespace Orion.Controllers
             try
             {
                 SponsorAdvertisement entity = await _sponsorAdvertisementService
-                    .Get(id, new CancellationToken());
+                    .Get(id, HttpContext.RequestAborted);
 
                 bool deleted = await _sponsorAdvertisementService.Delete(entity);
 

@@ -45,7 +45,7 @@ namespace Orion.Pages.Supervisor
         {
             var supervisorId = _httpContextAccessor.HttpContext.Session.GetInt32("SupervisorID");
 
-            Supervisor = await _supervisorService.GetSupervisorAsync(supervisorId.GetValueOrDefault(), new CancellationToken());
+            Supervisor = await _supervisorService.GetSupervisorAsync(supervisorId.GetValueOrDefault(), HttpContext.RequestAborted);
 
 
             ProductsNum = Supervisor.Products.Count;

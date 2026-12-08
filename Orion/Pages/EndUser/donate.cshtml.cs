@@ -35,7 +35,7 @@ namespace Orion.Pages.EndUser
         {
             var customerId = _httpContextAccessor.HttpContext.Session.GetInt32("CustomerID");          
 
-            Customer = await _customerService.Get(customerId.Value, new CancellationToken());
+            Customer = await _customerService.Get(customerId.Value, HttpContext.RequestAborted);
 
             var donation = new Donation
             {

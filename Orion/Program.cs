@@ -28,6 +28,7 @@ builder.Services.AddIdentity<User, IdentityRole<int>>()
     .AddDefaultTokenProviders();
 
 builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
 builder.Services.ConfigureMapper();
 builder.Services.AddControllersWithViews();
 builder.Services.ConfigureHttpContext();
@@ -38,7 +39,13 @@ builder.Services.ConfigureEmailSender(builder.Configuration);
 
 var app = builder.Build();
 
-if (!app.Environment.IsDevelopment())
+if (app.Environment.IsDevelopment())
+{
+    // Interactive API documentation at /swagger
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
+else
 {
     app.UseExceptionHandler("/Error");
     app.UseHsts();
@@ -52,7 +59,6 @@ app.UseDefaultFiles(new DefaultFilesOptions
 {
     DefaultFileNames = new List<string> { "index.html" }
 });
-app.UseStaticFiles();
 
 app.UseRouting();
 

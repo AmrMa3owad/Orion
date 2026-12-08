@@ -19,13 +19,13 @@ namespace Orion.Pages.Admin
 
         public async Task<IActionResult> OnGetAsync()
         {
-            Freelancers = await _freelancerService.GetAllInclude(new CancellationToken());
+            Freelancers = await _freelancerService.GetAllInclude(HttpContext.RequestAborted);
             return Page();
         }
 
         public async Task<IActionResult> OnPostDeleteAsync(int id)
         {
-            var freelancer = await _freelancerService.Get(id, new CancellationToken());
+            var freelancer = await _freelancerService.Get(id, HttpContext.RequestAborted);
 
             await _freelancerService.Delete(freelancer);
 

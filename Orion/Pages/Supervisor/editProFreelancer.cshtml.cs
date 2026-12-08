@@ -24,14 +24,14 @@ namespace Orion.Pages.Supervisor
 
         public async Task<IActionResult> OnGetAsync(int freelancerId)
         {
-            Freelancer = await _freelancerService.Get(freelancerId, new CancellationToken());
+            Freelancer = await _freelancerService.Get(freelancerId, HttpContext.RequestAborted);
 
             return Page();
         }
 
         public async Task<IActionResult> OnPostAsync()
         {
-            Freelancer = await _freelancerService.Get(Freelancer.UserId, new CancellationToken());
+            Freelancer = await _freelancerService.Get(Freelancer.UserId, HttpContext.RequestAborted);
 
             if (ProfilePicture != null && ProfilePicture.Length > 0)
             {

@@ -30,7 +30,7 @@ namespace Orion.Pages.Admin
 
         public async Task<IActionResult> OnGet()
         {
-            var allContactUs = await _ContactUsService.GetAll(new CancellationToken()).ToListAsync();
+            var allContactUs = await _ContactUsService.GetAll(HttpContext.RequestAborted).ToListAsync();
 
             if (!string.IsNullOrEmpty(SearchQuery))
             {

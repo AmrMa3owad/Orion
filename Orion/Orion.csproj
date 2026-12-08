@@ -1,9 +1,10 @@
-﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+<Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>orion-aaf7d34f-893d-43b2-a2a0-21b09eda759f</UserSecretsId>
     <OutputType>WinExe</OutputType>
   </PropertyGroup>
 

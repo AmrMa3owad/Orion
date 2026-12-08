@@ -46,14 +46,14 @@ namespace Orion.Pages.Admin
         }
         public async Task<IActionResult> OnGetAsync()
         {
-            var Orphanages = await _orphanageService.GetAll(new CancellationToken()).ToListAsync();
-            var Freelancers = await _freelancerService.GetAll(new CancellationToken()).ToListAsync();
-            var Supervisors = await _supervisorService.GetAll(new CancellationToken()).ToListAsync();
-            var Products = await _productService.GetAll(new CancellationToken()).ToListAsync();
-            var Sponsers = await _sponsorService.GetAll(new CancellationToken()).ToListAsync();
-            var Carts = await _cartService.GetAll(new CancellationToken()).ToListAsync();
-            var Materials = await _materialService.GetAll(new CancellationToken()).ToListAsync();
-            var Donations = await _donationService.GetAll(new CancellationToken()).ToListAsync();
+            var Orphanages = await _orphanageService.GetAll(HttpContext.RequestAborted).ToListAsync();
+            var Freelancers = await _freelancerService.GetAll(HttpContext.RequestAborted).ToListAsync();
+            var Supervisors = await _supervisorService.GetAll(HttpContext.RequestAborted).ToListAsync();
+            var Products = await _productService.GetAll(HttpContext.RequestAborted).ToListAsync();
+            var Sponsers = await _sponsorService.GetAll(HttpContext.RequestAborted).ToListAsync();
+            var Carts = await _cartService.GetAll(HttpContext.RequestAborted).ToListAsync();
+            var Materials = await _materialService.GetAll(HttpContext.RequestAborted).ToListAsync();
+            var Donations = await _donationService.GetAll(HttpContext.RequestAborted).ToListAsync();
 
             OrphCount = Orphanages.Count;
             FreeCount = Freelancers.Count;

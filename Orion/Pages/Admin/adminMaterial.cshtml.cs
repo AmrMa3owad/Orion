@@ -32,7 +32,7 @@ namespace Orion.Pages.Admin
 
         public async Task<IActionResult> OnGet()
         {
-            var allMaterials = await _MaterialService.GetAll(new CancellationToken()).ToListAsync();
+            var allMaterials = await _MaterialService.GetAll(HttpContext.RequestAborted).ToListAsync();
 
             if (!string.IsNullOrEmpty(SearchQuery))
             {
